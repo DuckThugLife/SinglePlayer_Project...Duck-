@@ -6,6 +6,7 @@ public class PlayerInputHandler : MonoBehaviour
 {
     public Vector2 Move { get; private set; }
     public Vector2 Look { get; private set; }
+    public bool InteractPressed { get; private set; }
     public bool JumpPressed { get; private set; }
     public bool LeftClickPressed { get; private set; }
     public Key LastKeyPressed { get; private set; }
@@ -49,8 +50,9 @@ public class PlayerInputHandler : MonoBehaviour
     public void OnInteract(InputAction.CallbackContext context)
     {
         if (context.performed)
-            LastKeyPressed = Key.E;
+            InteractPressed = context.performed;
     }
+
     public void OnLeftClick(InputAction.CallbackContext context)
     {
         if (context.performed)
@@ -62,5 +64,9 @@ public class PlayerInputHandler : MonoBehaviour
     public void ResetLeftClick()
     {
         LeftClickPressed = false;
+    }
+    public void ResetInteract()
+    {
+        InteractPressed = false;
     }
 }

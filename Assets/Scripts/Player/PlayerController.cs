@@ -5,6 +5,8 @@ public class PlayerController : MonoBehaviour
     [Header("Class References")]
     [SerializeField] private CharacterController _characterController;
     [SerializeField] private PlayerInputHandler _inputHandler;
+    [field: SerializeField] public GameObject leftHand { get; private set; }
+    [field: SerializeField] public GameObject rightHand { get; private set; }
 
 
     [Header("Variables")]
