@@ -4,18 +4,23 @@ using UnityEngine;
 public class PickupCube : MonoBehaviour, IInteractable
 {
 
-    private bool currentlyHeld = false;
+
     [field: SerializeField] public Transform leftHandPlacement;
     [field: SerializeField] public Transform rightHandPlacement;
 
     Transform IInteractable.leftHandPlacement => leftHandPlacement;
     Transform IInteractable.rightHandPlacement => rightHandPlacement;
 
-    public bool Pickupable => true;
+    public bool pickupable => true;
+    private bool currentlyHeld = false;
+
+
+    bool IInteractable.currentlyHeld => currentlyHeld;
+
+    public GameObject interactableObject => gameObject;
 
     public void Interact()
     {
-        currentlyHeld = true;
         Debug.Log("I should be picked up!!");
 
     }

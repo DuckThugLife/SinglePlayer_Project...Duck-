@@ -42,15 +42,19 @@ public class PlayerInteractor : MonoBehaviour
 
     private void PutHandsOnObject()
     {
-        if (currentInteractable != null && currentInteractable.Pickupable)
+        Debug.Log(currentInteractable.currentlyHeld);
+        if (currentInteractable != null && currentInteractable.pickupable && !currentInteractable.currentlyHeld)
         {
             currentInteractable.HandsOnObject();
 
+            // Wtf am i doing, i should not parent the players hand even for a prototype, i gotta play a animation and then parent the object to the players hand, but for now this is fine
             playerController.leftHand.gameObject.transform.SetParent(currentInteractable.leftHandPlacement, false);
             playerController.rightHand.gameObject.transform.SetParent(currentInteractable.rightHandPlacement, false);
 
-            playerController.leftHand.gameObject.transform.Translate(currentInteractable.leftHandPlacement.position);
-            playerController.rightHand.gameObject.transform.Translate(currentInteractable.rightHandPlacement.position);
+        }
+        else
+        {
+            Debug.Log($"cannot pick up the object. {currentInteractable.interactableObject.name}");
         }
     }
 }
