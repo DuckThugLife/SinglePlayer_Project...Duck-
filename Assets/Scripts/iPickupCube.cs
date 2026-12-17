@@ -39,4 +39,6 @@ public class PickupCube : MonoBehaviour, IInteractable
         currentlyHeld = true;
         Debug.Log("This object should be picked up!");
     }
+
+
 }

@@ -7,6 +7,7 @@ public class PlayerInteractor : MonoBehaviour
     [SerializeField] private PlayerInputHandler playerInputHandler;
     [SerializeField] private float interactionDistance = 5f;
     [SerializeField] private Transform interactionRaycastOrigin;
+    [SerializeField] private Transform playerHoldPoint;
     private IInteractable currentInteractable;
 
     private void Update()
@@ -23,6 +24,8 @@ public class PlayerInteractor : MonoBehaviour
                 PutHandsOnObject();
             }
         }
+
+        
     }
 
     private bool RaycastForInteractable()
@@ -48,8 +51,14 @@ public class PlayerInteractor : MonoBehaviour
             currentInteractable.HandsOnObject();
 
             // Wtf am i doing, i should not parent the players hand even for a prototype, i gotta play a animation and then parent the object to the players hand, but for now this is fine
+            currentInteractable.interactableObject.transform.SetParent(playerHoldPoint, false);
+            
+            playerHoldPoint.gameObject.GetComponent<FixedJoint>().connectedBody = currentInteractable.interactableObject.GetComponent<Rigidbody>();
             playerController.leftHand.gameObject.transform.SetParent(currentInteractable.leftHandPlacement, false);
             playerController.rightHand.gameObject.transform.SetParent(currentInteractable.rightHandPlacement, false);
+
+            playerController.leftHand.gameObject.transform.localPosition = Vector3.zero;
+            playerController.rightHand.gameObject.transform.localPosition = Vector3.zero;
 
         }
         else
